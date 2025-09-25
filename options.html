@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab Manager Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tab Manager Settings</h1>
+            <p>Configure your tab management preferences</p>
+        </header>
+
+        <main>
+            <section class="settings-group">
+                <h2>Auto-Management Features</h2>
+                
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <h3>Auto-Group Tabs</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableAutoGroup">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="setting-description">
+                        Automatically group tabs by domain or website category for better organization.
+                    </p>
+                </div>
+
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <h3>Auto-Mute Inactive Tabs</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableAutoMute">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="setting-description">
+                        Automatically mute tabs that have been inactive for a specified time.
+                    </p>
+                    <div class="setting-controls">
+                        <label for="autoMuteMinutes">Mute after:</label>
+                        <input type="number" id="autoMuteMinutes" min="1" max="480" value="30">
+                        <span>minutes</span>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <h3>Auto-Close Inactive Tabs</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableAutoClose">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="setting-description">
+                        Automatically close tabs that have been inactive for a specified time (excluding pinned tabs).
+                    </p>
+                    <div class="setting-controls">
+                        <label for="autoCloseHours">Close after:</label>
+                        <input type="number" id="autoCloseHours" min="1" max="24" value="2">
+                        <span>hours</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="settings-group">
+                <h2>Notifications & History</h2>
+                
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <h3>Notifications</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableNotifications">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="setting-description">
+                        Show notifications when tabs are automatically muted or closed.
+                    </p>
+                </div>
+
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <h3>Closed Tab History</h3>
+                    </div>
+                    <p class="setting-description">
+                        Configure how long to keep recently closed tabs for restoration.
+                    </p>
+                    <div class="setting-controls">
+                        <label for="autoDeleteHours">Delete history after:</label>
+                        <input type="number" id="autoDeleteHours" min="1" max="168" value="5">
+                        <span>hours</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="settings-group">
+                <h2>Advanced Settings</h2>
+                
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <h3>Reset All Settings</h3>
+                    </div>
+                    <p class="setting-description">
+                        Reset all settings to their default values.
+                    </p>
+                    <div class="setting-controls">
+                        <button id="resetSettingsBtn" class="reset-btn">Reset to Defaults</button>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <h3>Clear All Data</h3>
+                    </div>
+                    <p class="setting-description">
+                        Clear all stored data including closed tab history and settings.
+                    </p>
+                    <div class="setting-controls">
+                        <button id="clearDataBtn" class="clear-btn">Clear All Data</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="save-section">
+                <button id="saveSettingsBtn" class="save-btn">Save Settings</button>
+                <div id="saveStatus" class="save-status"></div>
+            </div>
+            <div class="info">
+                <p>Tab Manager v1.0.0 | <a href="#" id="supportLink">Support</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

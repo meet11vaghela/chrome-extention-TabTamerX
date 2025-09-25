@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab Manager</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tab Manager</h1>
+            <button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+        </header>
+
+        <div class="main-content">
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-buttons">
+                    <button id="groupTabsBtn" class="action-btn">
+                        <span class="icon">📁</span>
+                        <span>Group Tabs</span>
+                    </button>
+                    <button id="muteAllBtn" class="action-btn">
+                        <span class="icon">🔇</span>
+                        <span>Mute All</span>
+                    </button>
+                    <button id="closeInactiveBtn" class="action-btn">
+                        <span class="icon">🗑️</span>
+                        <span>Close Inactive</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tab Navigation -->
+            <nav class="tab-nav">
+                <button class="tab-btn active" data-tab="open-tabs">Open Tabs</button>
+                <button class="tab-btn" data-tab="closed-tabs">Recently Closed</button>
+                <button class="tab-btn" data-tab="settings">Settings</button>
+            </nav>
+
+            <!-- Open Tabs Tab -->
+            <div id="open-tabs" class="tab-content active">
+                <div class="tabs-header">
+                    <h3>Open Tabs (<span id="openTabCount">0</span>)</h3>
+                    <button id="refreshTabsBtn" class="refresh-btn">🔄</button>
+                </div>
+                <div id="openTabsList" class="tabs-list">
+                    <div class="loading">Loading tabs...</div>
+                </div>
+            </div>
+
+            <!-- Closed Tabs Tab -->
+            <div id="closed-tabs" class="tab-content">
+                <div class="tabs-header">
+                    <h3>Recently Closed (<span id="closedTabCount">0</span>)</h3>
+                    <button id="clearClosedBtn" class="clear-btn">Clear All</button>
+                </div>
+                <div id="closedTabsList" class="tabs-list">
+                    <div class="empty-state">No recently closed tabs</div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <div class="settings-section">
+                    <h3>Auto-Management Settings</h3>
+                    
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" id="enableAutoGroup">
+                            <span class="checkmark"></span>
+                            Auto-group tabs by domain
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" id="enableAutoMute">
+                            <span class="checkmark"></span>
+                            Auto-mute inactive tabs
+                        </label>
+                        <div class="setting-input">
+                            <label>After:</label>
+                            <input type="number" id="autoMuteMinutes" min="1" max="480" value="30">
+                            <span>minutes</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" id="enableAutoClose">
+                            <span class="checkmark"></span>
+                            Auto-close inactive tabs
+                        </label>
+                        <div class="setting-input">
+                            <label>After:</label>
+                            <input type="number" id="autoCloseHours" min="1" max="24" value="2">
+                            <span>hours</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" id="enableNotifications">
+                            <span class="checkmark"></span>
+                            Show notifications
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-input">
+                            <label>Delete closed tab history after:</label>
+                            <input type="number" id="autoDeleteHours" min="1" max="168" value="5">
+                            <span>hours</span>
+                        </div>
+                    </div>
+
+                    <div class="save-settings">
+                        <button id="saveSettingsBtn" class="save-btn">Save Settings</button>
+                        <div id="saveStatus" class="save-status"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
