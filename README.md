@@ -86,4 +86,4 @@ This extension is built with:
 
 ## Version History
 
-- **v1.0.0**: Initial release with all core features
+- **v1.0.0**: Initial release with all core features# chrome-extention-TabTamerX
